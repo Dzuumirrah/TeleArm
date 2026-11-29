@@ -12,7 +12,7 @@ bool actuatorsInit() {
     digitalWrite(SLV_EN_PIN, HIGH);             // drivers off while the STEP/DIR pins are set up
     pinMode(SLV_EN_PIN, OUTPUT);
     for (int j = 0; j < 3; j++) pinMode(SLV_LIMIT_PIN[j], INPUT);   // external R||C pull-down on the LS line
-    pinMode(SLV_ESTOP_PIN, INPUT);                                  // external 10k pull-down (R9)
+    pinMode(SLV_ESTOP_PIN, INPUT_PULLUP);                                  // external 10k pull-down (R9)
 
     engine.init();
     bool ok = true;

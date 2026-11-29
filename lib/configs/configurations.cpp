@@ -52,26 +52,27 @@ const float HUMAN_UPPER_ARM_LEN = 0.30f;
 const float HUMAN_ELBOW_TO_TIP_LEN = 0.41f;
 
 // Robot (in metres; placeholders)
-const float ROBOT_BASE_HEIGHT = 0.10f;
-const float ROBOT_LINK1_LEN = 0.30f;
-const float ROBOT_LINK2_LEN = 0.30f;
+const float ROBOT_BASE_HEIGHT = 0.12f;
+const float ROBOT_LINK1_LEN = 0.28f;
+const float ROBOT_LINK2_LEN = 0.30f; // around 27cm without pen
 const float ROBOT_CENTER_X = 0.30f;
 const float ROBOT_CENTER_Y = 0.00f;
 const float ROBOT_CENTER_Z = 0.10f;
 const float MAP_SCALE = 0.5f;
-const float JOINT_MIN_DEG[3] = { -90.0f, -30.0f,   0.0f };
-const float JOINT_MAX_DEG[3] = {  90.0f, 120.0f, 150.0f };
+const float JOINT_MIN_DEG[3] = { -85.0f, 0,   -30.0f };
+const float JOINT_MAX_DEG[3] = {  90.0f, 110.0f, 110.0f };
 const float MAX_JOINT_RATE_DPS = 180.0f;
 
 // ESP-NOW --------------------------------------------------
-const uint8_t SLAVE_MAC[6] = {0x5C, 0x01, 0x3B, 0x4B, 0x6B, 0x34};
+// 20:50:0D:30:08:24
+const uint8_t SLAVE_MAC[6] = {0x20, 0x50, 0x0D, 0x30, 0x08, 0x24};
 const uint8_t ESPNOW_CHANNEL = 1;
 
 // Remote monitor -------------------------------------------
 const bool     REMOTE_LOG_ENABLED = true;
 const uint8_t  REMOTE_LOG_MIN_LEVEL = 1;           // INFO and above
-const uint32_t REMOTE_LOG_MIN_INTERVAL_MS = 20;
-const uint32_t STATUS_PERIOD_MS = 1000;
+const uint32_t REMOTE_LOG_MIN_INTERVAL_MS = 5000;
+const uint32_t STATUS_PERIOD_MS = 10000;
 const int      REMOTE_LOG_REPLAY_LINES = 24;
 const int      LINK_DOWN_FAILS = 3;
 
@@ -89,34 +90,34 @@ const int SLV_I2C_SDA      = 21;                // AS-SDA
 const int SLV_I2C_SCL      = 22;                // AS-SCL
 const uint32_t SLV_I2C_HZ  = 400000;
 const uint8_t TCA9548A_ADDR = 0x70;
-const uint8_t SLV_ENC_MUX_CH[3] = { 0, 1, 2 };  // SD0/SC0 -> S1, SD1/SC1 -> S2, SD2/SC2 -> S3
+const uint8_t SLV_ENC_MUX_CH[3] = { 2, 1, 0 };  // SD0/SC0 -> S3, SD1/SC1 -> S2, SD2/SC2 -> S0
 
-// Drive train (placeholders) --------------------------------
-const int   MOTOR_STEPS_PER_REV = 200;
+// Drive train 
 const int   MICROSTEPS = 16;
-const float GEAR_RATIO[3] = { 3.0f, 3.0f, 3.0f };                 // 20T motor gear -> 60T joint gear
-const float ENC_TURNS_PER_JOINT_TURN[3] = { 3.0f, 3.0f, 3.0f };   // AS5600 behind the motor (motor shaft)
+const int   MOTOR_STEPS_PER_REV = 200;  // 1.8 deg stepper
+const float GEAR_RATIO[3] = { 2.0f, 25.0f, 25.0f };               // base joint, 2 x gearbox
+const float ENC_TURNS_PER_JOINT_TURN[3] = { 2.0f, 1.0f, 1.0f };   // AS5600 placed on the joint shaft
 const bool  DIR_INVERT[3] = { false, false, false };
 
-// Homing (placeholders) -------------------------------------
+// Homing
 const int    HOME_ORDER[3]          = { 2, 1, 0 };                // elbow, shoulder, base
 const int8_t HOME_DIR[3]            = { -1, -1, -1 };
-const float  HOME_SWITCH_DEG[3]     = { -100.0f, -40.0f, -10.0f };
-const float  HOME_MAX_TRAVEL_DEG[3] = {  220.0f, 190.0f, 190.0f };
-const float  READY_DEG[3]           = {    0.0f,  30.0f, 120.0f }; // = robot work centre of cartesian.cpp
+const float  HOME_SWITCH_DEG[3]     = { -93.0f, -10.0f, -10.0f };
+const float  HOME_MAX_TRAVEL_DEG[3] = {  220.0f, 150.0f, 150.0f };
+const float  READY_DEG[3]           = {    0.0f,  50.0f, 80.0f }; // = robot work centre of cartesian.cpp
 const float  HOME_SEEK_DPS   = 15.0f;
 const float  HOME_LATCH_DPS  = 3.0f;
 const float  PARK_DPS        = 30.0f;
 const float  HOME_ACCEL_DPS2 = 100.0f;
 
 // Following the master ---------------------------------------
-const float    RUN_MAX_DPS      = 120.0f;
-const float    RUN_ACCEL_DPS2   = 300.0f;
+const float    RUN_MAX_DPS      = 60.0f;
+const float    RUN_ACCEL_DPS2   = 200.0f;
 const uint32_t LINK_TIMEOUT_MS  = 300;
 const uint32_t ESTOP_RELEASE_MS = 1000;
 
 // AS5600 closed loop ----------------------------------------
-const float    ENC_RESYNC_DEG    = 0.8f;
+const float    ENC_RESYNC_DEG    = 1.5f;
 const uint32_t ENC_RESYNC_MS     = 200;
 const float    ENC_STALL_DEG     = 8.0f;
 const float    ENC_CHECK_MIN_DEG = 10.0f;

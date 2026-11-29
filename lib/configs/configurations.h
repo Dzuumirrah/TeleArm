@@ -52,11 +52,11 @@ extern const float    CAL_STILL_GYRO_DPS;// max gyro std-dev while holding a pos
 extern const float    QUICK_POSE_TOL_DEG; // QUICK is refused if a limb is further than this from hanging vertically
 extern const float    CAL_SETTLE_TILT_DEG;// max mean angle between filter gravity and accelerometer while holding a pose
 
-// Human arm (metres) -- PLACEHOLDERS, modify later ==========
+// Human arm (metres)
 extern const float HUMAN_UPPER_ARM_LEN;     // shoulder -> elbow
 extern const float HUMAN_ELBOW_TO_TIP_LEN;  // elbow -> chosen fingertip, measured along the forearm axis
 
-// Robot (metres, degrees) -- PLACEHOLDERS, modify later =====
+// Robot (metres, degrees)
 extern const float ROBOT_BASE_HEIGHT;       // base plane -> shoulder axis
 extern const float ROBOT_LINK1_LEN;         // shoulder axis -> elbow axis
 extern const float ROBOT_LINK2_LEN;         // elbow axis -> pen tip
