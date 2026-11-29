@@ -52,11 +52,11 @@ extern const float    CAL_STILL_GYRO_DPS;// max gyro std-dev while holding a pos
 extern const float    QUICK_POSE_TOL_DEG; // QUICK is refused if a limb is further than this from hanging vertically
 extern const float    CAL_SETTLE_TILT_DEG;// max mean angle between filter gravity and accelerometer while holding a pose
 
-// Human arm (metres)
+// Human arm (metres) -- PLACEHOLDERS, modify later ==========
 extern const float HUMAN_UPPER_ARM_LEN;     // shoulder -> elbow
 extern const float HUMAN_ELBOW_TO_TIP_LEN;  // elbow -> chosen fingertip, measured along the forearm axis
 
-// Robot (metres, degrees)
+// Robot (metres, degrees) -- PLACEHOLDERS, modify later =====
 extern const float ROBOT_BASE_HEIGHT;       // base plane -> shoulder axis
 extern const float ROBOT_LINK1_LEN;         // shoulder axis -> elbow axis
 extern const float ROBOT_LINK2_LEN;         // elbow axis -> pen tip
@@ -135,5 +135,19 @@ extern const float    ENC_RATIO_TOL;         // |encoder motion / step motion| m
 extern const bool     PC_OUTPUT_BINARY;      // false: text lines (serial monitor), true: binary frames (PC software)
 extern const uint32_t PC_TEXT_PERIOD_MS;     // text status line period
 extern const uint32_t PC_REPORT_PERIOD_MS;   // binary SlaveReport period
+
+// Recorded-motion debug playback (slave only) -- see docs/slave_firmware.md "Recorded playback"
+// true: ESP-NOW joint packets are ignored; after homing the slave plays lib/slave_session/recorded_motion.h
+// (generated from a GUI .xlsx by tools/recording_to_header.py) exactly as if the master were sending it live.
+extern const bool     USE_RECORDED_DEBUG;
+enum RecMapping : uint8_t {
+    REC_MAP_TIP   = 0,   // recorded fingertip, scaled about the shoulder to the robot's reach -> robotInverseKinematics()
+    REC_MAP_JOINT = 1    // recorded joints copied: base = J1, shoulder = 90 + J2, elbow = J3 (same arm shape)
+};
+extern const RecMapping REC_MAPPING;
+extern const float    REC_TIP_SCALE;         // REC_MAP_TIP: robot / recorded reach; <= 0 = auto ((L1+L2) robot / recorded)
+extern const float    REC_SPEED;             // playback speed, 1.0 = real time
+extern const uint32_t REC_LEAD_IN_MS;        // hold the first sample this long so the arm can reach the start pose
+extern const bool     REC_LOOP;              // true: start again after the end; false: hold the last pose
 
 #endif

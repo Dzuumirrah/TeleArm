@@ -55,12 +55,12 @@ const float HUMAN_ELBOW_TO_TIP_LEN = 0.41f;
 const float ROBOT_BASE_HEIGHT = 0.12f;
 const float ROBOT_LINK1_LEN = 0.28f;
 const float ROBOT_LINK2_LEN = 0.30f; // around 27cm without pen
-const float ROBOT_CENTER_X = 0.30f;
+const float ROBOT_CENTER_X = 0.35f;
 const float ROBOT_CENTER_Y = 0.00f;
-const float ROBOT_CENTER_Z = 0.10f;
+const float ROBOT_CENTER_Z = 0.17f;
 const float MAP_SCALE = 0.5f;
-const float JOINT_MIN_DEG[3] = { -85.0f, 0,   -30.0f };
-const float JOINT_MAX_DEG[3] = {  90.0f, 110.0f, 110.0f };
+const float JOINT_MIN_DEG[3] = { -20, -5,   -5.0f };
+const float JOINT_MAX_DEG[3] = {  180.0f, 70.0f, 110.0f };
 const float MAX_JOINT_RATE_DPS = 180.0f;
 
 // ESP-NOW --------------------------------------------------
@@ -71,8 +71,8 @@ const uint8_t ESPNOW_CHANNEL = 1;
 // Remote monitor -------------------------------------------
 const bool     REMOTE_LOG_ENABLED = true;
 const uint8_t  REMOTE_LOG_MIN_LEVEL = 1;           // INFO and above
-const uint32_t REMOTE_LOG_MIN_INTERVAL_MS = 5000;
-const uint32_t STATUS_PERIOD_MS = 10000;
+uint32_t REMOTE_LOG_MIN_INTERVAL_MS = 1000;
+const uint32_t STATUS_PERIOD_MS = 5000;
 const int      REMOTE_LOG_REPLAY_LINES = 24;
 const int      LINK_DOWN_FAILS = 3;
 
@@ -84,27 +84,27 @@ const bool DEBUG_CSV = true;
 const int SLV_STEP_PIN[3]  = { 23, 18, 16 };    // U2, U3, U4 STEP
 const int SLV_DIR_PIN[3]   = { 19, 17,  4 };    // U2, U3, U4 DIR
 const int SLV_EN_PIN       = 32;                // A4988_EN (EN# bodge)
-const int SLV_LIMIT_PIN[3] = { 25, 26, 27 };    // LS1, LS2, LS3
+const int SLV_LIMIT_PIN[3] = { 27, 26, 25};    // LS1, LS2, LS3
 const int SLV_ESTOP_PIN    = 33;                // E_BTN
 const int SLV_I2C_SDA      = 21;                // AS-SDA
 const int SLV_I2C_SCL      = 22;                // AS-SCL
 const uint32_t SLV_I2C_HZ  = 400000;
 const uint8_t TCA9548A_ADDR = 0x70;
-const uint8_t SLV_ENC_MUX_CH[3] = { 2, 1, 0 };  // SD0/SC0 -> S3, SD1/SC1 -> S2, SD2/SC2 -> S0
+const uint8_t SLV_ENC_MUX_CH[3] = { 0, 1, 2 };  // SD0/SC0 -> S0, SD1/SC1 -> S2, SD2/SC2 -> S3
 
 // Drive train 
 const int   MICROSTEPS = 16;
 const int   MOTOR_STEPS_PER_REV = 200;  // 1.8 deg stepper
 const float GEAR_RATIO[3] = { 2.0f, 25.0f, 25.0f };               // base joint, 2 x gearbox
 const float ENC_TURNS_PER_JOINT_TURN[3] = { 2.0f, 1.0f, 1.0f };   // AS5600 placed on the joint shaft
-const bool  DIR_INVERT[3] = { false, false, false };
+const bool  DIR_INVERT[3] = { true, false, false };
 
 // Homing
 const int    HOME_ORDER[3]          = { 2, 1, 0 };                // elbow, shoulder, base
-const int8_t HOME_DIR[3]            = { -1, -1, -1 };
-const float  HOME_SWITCH_DEG[3]     = { -93.0f, -10.0f, -10.0f };
-const float  HOME_MAX_TRAVEL_DEG[3] = {  220.0f, 150.0f, 150.0f };
-const float  READY_DEG[3]           = {    0.0f,  50.0f, 80.0f }; // = robot work centre of cartesian.cpp
+const int8_t HOME_DIR[3]            = { 1, -1, -1 };
+const float  HOME_SWITCH_DEG[3]     = { 90.0f, -10.0f, -10.0f };
+const float  HOME_MAX_TRAVEL_DEG[3] = {  290.0f, 90.0f, 90.0f };
+const float  READY_DEG[3]           = {   0.0f,  20.0f,  80.0f }; // = robot work centre of cartesian.cpp
 const float  HOME_SEEK_DPS   = 15.0f;
 const float  HOME_LATCH_DPS  = 3.0f;
 const float  PARK_DPS        = 30.0f;
@@ -125,5 +125,13 @@ const float    ENC_RATIO_TOL     = 0.25f;
 
 // PC serial output ------------------------------------------
 const bool     PC_OUTPUT_BINARY    = false;
-const uint32_t PC_TEXT_PERIOD_MS   = 100;
+const uint32_t PC_TEXT_PERIOD_MS   = 10000;
 const uint32_t PC_REPORT_PERIOD_MS = 20;
+
+// Recorded-motion debug playback ------------------------------
+const bool       USE_RECORDED_DEBUG = false;      // true: play recorded_motion.h instead of the master's packets
+const RecMapping REC_MAPPING    = REC_MAP_TIP;
+const float      REC_TIP_SCALE  = 0.0f;           // 0 = auto: (ROBOT_LINK1_LEN + ROBOT_LINK2_LEN) / recorded L1 + L2
+const float      REC_SPEED      = 1.0f;           // 0.5 = half speed
+const uint32_t   REC_LEAD_IN_MS = 3000;
+const bool       REC_LOOP       = true;

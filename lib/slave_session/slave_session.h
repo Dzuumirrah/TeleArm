@@ -22,6 +22,7 @@ float slaveStepDeg(int j);  // joint angle from the step counter
 float slaveEncDeg(int j);   // joint angle from the encoder (relative to power-up until homed, NAN without encoder)
 float slaveTargetDeg(int j);
 uint16_t slaveResyncCount(int j);
+float slaveRecordTime();     // USE_RECORDED_DEBUG: position in the recording [s] (negative = lead-in), NAN when not playing
 
 // =============================================================================
 //  Slave -> PC binary frames (PC_OUTPUT_BINARY = true). Same start byte and CRC-8 as the master frames.

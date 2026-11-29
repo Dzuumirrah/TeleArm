@@ -11,7 +11,7 @@ static FastAccelStepper *st[3] = { nullptr, nullptr, nullptr };
 bool actuatorsInit() {
     digitalWrite(SLV_EN_PIN, HIGH);             // drivers off while the STEP/DIR pins are set up
     pinMode(SLV_EN_PIN, OUTPUT);
-    for (int j = 0; j < 3; j++) pinMode(SLV_LIMIT_PIN[j], INPUT);   // external R||C pull-down on the LS line
+    for (int j = 0; j < 3; j++) pinMode(SLV_LIMIT_PIN[j], INPUT_PULLDOWN);   // external R||C pull-down on the LS line
     pinMode(SLV_ESTOP_PIN, INPUT_PULLUP);                                  // external 10k pull-down (R9)
 
     engine.init();
@@ -43,5 +43,5 @@ bool stepperRunning(int j)             { return st[j] && st[j]->isRunning(); }
 int32_t stepperPos(int j)              { return st[j] ? st[j]->getCurrentPosition() : 0; }
 void stepperSetPos(int j, int32_t pos) { if (st[j]) st[j]->setCurrentPosition(pos); }
 
-bool limitActive(int j) { return digitalRead(SLV_LIMIT_PIN[j]) == LOW; }
+bool limitActive(int j) { return digitalRead(SLV_LIMIT_PIN[j]) == HIGH; }
 bool estopActive()      { return digitalRead(SLV_ESTOP_PIN) == LOW; }
