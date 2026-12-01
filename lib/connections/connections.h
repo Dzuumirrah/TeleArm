@@ -32,11 +32,12 @@ ImuHardwareInfo imuHardwareInfo();
 // Offsets are stored in flash and re-applied by MPUInit().
 bool benchCalibrateIMUs();
 
+enum BlinkType : uint8_t { SLOW = 0, NORMAL = 1, FAST = 2 , STEADY = 3};
 // Blink the built-in LED at a fixed interval. The LED is used to indicate various states (e.g., calibration, errors).
 // @param lastBlinkMs: the last time the LED was toggled (in milliseconds).
 // @param on: whether the LED should be on or off.
 // @param type: the type of blink (can be used to indicate different states). 0, slow, 1 = normal, 2 = fast
-void LEDBlink(bool on, uint32_t lastBlinkMs = 0, uint8_t type = 0);
+void LEDBlink(bool on, uint32_t lastBlinkMs = 0, BlinkType type = NORMAL);
 // =============================================================================
 //  Flash storage (NVS)                            (storage.cpp)
 // =============================================================================
@@ -155,6 +156,7 @@ void logInit();                                        // clear the queue (calle
 // and level >= REMOTE_LOG_MIN_LEVEL. Do NOT include a trailing newline. Never blocks, never sends.
 void logMsg(LogLevel level, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void logService();                                     // sends queued lines (rate limited); call every loop pass
+void logSetCalibrating(bool calibrating);              // true: use REMOTE_LOG_CAL_INTERVAL_MS, false: REMOTE_LOG_MIN_INTERVAL_MS (default true after logInit)
 void logFlush(uint32_t timeoutMs);                     // send everything queued now (before long blocking steps)
 uint16_t logDroppedCount();
 uint16_t logPendingCount();                            // queued, not sent yet

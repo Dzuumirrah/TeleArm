@@ -19,7 +19,7 @@ extern const int sckPin_9250;   // SCK Pin
 // Others
 extern const int btn_cal;           // MPU calibration button (wired to GND, internal pull-up)
 extern const int vibration_motor;   // Vibration motor pin (or led pin) -- not used yet
-extern const int LED_BUILTIN;         // built-in led pin (for ESP32 DevKitC, GPIO 2) 
+extern const int LED_CAL;         // calibration LED indicator
 extern const bool useSPI;           // SPI use flag
 
 // Sampling =================================================
@@ -76,6 +76,7 @@ extern const uint8_t ESPNOW_CHANNEL;
 extern const bool     REMOTE_LOG_ENABLED;
 extern const uint8_t  REMOTE_LOG_MIN_LEVEL;        // 0 debug, 1 info, 2 warn, 3 error
 extern const uint32_t REMOTE_LOG_MIN_INTERVAL_MS;  // at most one log frame per interval (keeps the 50 Hz joint stream clear)
+extern const uint32_t REMOTE_LOG_CAL_INTERVAL_MS;  // same, but while the arm is not calibrated / a calibration runs (no joint stream then)
 extern const uint32_t STATUS_PERIOD_MS;            // STATUS heartbeat
 extern const int      REMOTE_LOG_REPLAY_LINES;     // re-sent (marked as replay) when the link comes back
 extern const int      LINK_DOWN_FAILS;             // consecutive failed sends before the link counts as down

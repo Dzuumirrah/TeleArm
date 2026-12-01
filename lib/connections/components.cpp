@@ -135,9 +135,14 @@ bool benchCalibrateIMUs() {
     return saved;
 }
 
-void LEDBlink(bool on, uint32_t lastBlinkMs, uint8_t type) {
+void LEDBlink(bool on, uint32_t lastBlinkMs, BlinkType type) {
+
+    if (type == STEADY) {
+        digitalWrite(LED_CAL, on ? HIGH : LOW);
+        return;
+    }
     int interval = LED_BLINK_INT * 1/(type + 1);  // type 0 = slow, 1 = normal, 2 = fast
     if (millis() - lastBlinkMs > interval){
-        digitalWrite(LED_BUILTIN, on ? HIGH : LOW);
+        digitalWrite(LED_CAL, on ? HIGH : LOW);
     }
 }

@@ -5,7 +5,7 @@
 
 void setup() {
     Serial.begin(115200);
-    delay(300);
+    delay(5000);
     slaveBegin();
 }
 

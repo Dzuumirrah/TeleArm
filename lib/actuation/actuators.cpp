@@ -38,8 +38,7 @@ void stepperSetSpeedAccel(int j, uint32_t speedHz, uint32_t accelHz2) {
 void stepperMoveTo(int j, int32_t pos) { if (st[j]) st[j]->moveTo(pos); }
 void stepperRun(int j, int dir)        { if (st[j]) { if (dir > 0) st[j]->runForward(); else st[j]->runBackward(); } }
 void stepperStop(int j)                { if (st[j]) st[j]->stopMove(); }
-void stepperHalt(int j)                { if (st[j]) st[j]->forceStop(); }
-bool stepperRunning(int j)             { return st[j] && st[j]->isRunning(); }
+void stepperHalt(int j)                { if (st[j]) st[j]->forceStopAndNewPosition(st[j]->getCurrentPosition()); }bool stepperRunning(int j)             { return st[j] && st[j]->isRunning(); }
 int32_t stepperPos(int j)              { return st[j] ? st[j]->getCurrentPosition() : 0; }
 void stepperSetPos(int j, int32_t pos) { if (st[j]) st[j]->setCurrentPosition(pos); }
 

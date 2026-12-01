@@ -25,6 +25,9 @@ uint16_t dropped = 0;
 uint16_t logSeq = 0;
 uint32_t lastSendMs = 0;
 bool     everSent = false;
+bool     calibrating = true;     // not calibrated yet until the session says otherwise: prompts must arrive quickly
+uint32_t calEndMs = 0;           // when calibrating went false; the fast interval is kept a little longer to flush the closing lines
+const uint32_t CAL_GRACE_MS = 2000;
 
 bool sendOne() {
     if (rd == wr) return false;
@@ -61,7 +64,12 @@ void checkLinkEvent() {
 
 }   // namespace
 
-void logInit() { wr = rd = replayEnd = 0; dropped = 0; logSeq = 0; lastSendMs = 0; everSent = false; }
+void logInit() { wr = rd = replayEnd = 0; dropped = 0; logSeq = 0; lastSendMs = 0; everSent = false; calibrating = true; calEndMs = 0; }
+
+void logSetCalibrating(bool c) {
+    if (calibrating && !c) calEndMs = millis();
+    calibrating = c;
+}
 
 void logMsg(LogLevel level, const char *fmt, ...) {
     char tmp[LOG_MAX_TEXT + 1];
@@ -86,7 +94,9 @@ void logService() {
     checkLinkEvent();
     if (!ESPNowLinkUp() || rd == wr) return;
     const uint32_t now = millis();
-    if (everSent && now - lastSendMs < REMOTE_LOG_MIN_INTERVAL_MS) return;
+    const bool fast = calibrating || now - calEndMs < CAL_GRACE_MS;
+    const uint32_t minGap = fast ? REMOTE_LOG_CAL_INTERVAL_MS : REMOTE_LOG_MIN_INTERVAL_MS;
+    if (everSent && now - lastSendMs < minGap) return;
     if (sendOne()) { lastSendMs = now; everSent = true; }
 }
 

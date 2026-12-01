@@ -63,6 +63,7 @@ uint8_t     lastFlags = 0;
 bool        faultReported = false;
 uint32_t    lastStatusMs = 0;
 
+
 // ---------------------------------------------------------------------------------
 void say(const char *s, LogLevel lv = LOGLVL_INFO) { logMsg(lv, "[CAL] %s", s); }
 
@@ -252,8 +253,10 @@ void calibrationTick(uint32_t nowMs) {
         const uint32_t el = nowMs - stateStartMs;
         const int left = (int)((CAL_COUNTDOWN_MS - (el < CAL_COUNTDOWN_MS ? el : CAL_COUNTDOWN_MS) + 999) / 1000);
         if (left != lastCountdownPrint) { lastCountdownPrint = left; logMsg(LOGLVL_INFO, "[CAL] %d...", left); }
+        LEDBlink(true, nowMs, FAST);
         if (el >= CAL_COUNTDOWN_MS) { state = ST_CAL_HOLD; stateStartMs = nowMs; resetAcc(); say("hold still"); }
     } else if (state == ST_CAL_HOLD) {
+        LEDBlink(true, nowMs, NORMAL);
         accumulate();
         if (nowMs - stateStartMs >= CAL_HOLD_MS) finishHold(nowMs);
     } else if (state == ST_MAG_CAL) {
@@ -380,12 +383,14 @@ bool sessionBegin() {
 
     pinMode(btn_cal, INPUT_PULLDOWN);
     pinMode(vibration_motor, OUTPUT);
+    pinMode(LED_CAL, OUTPUT);
     digitalWrite(vibration_motor, LOW);          // vibration feedback postponed
+    digitalWrite(LED_CAL, HIGH);                 // calibration LED ON
 
     logInit();
     bool ok = true;
     if (!MPUInit()) ok = false;
-    if (!ESPNowInit()) ok = false;
+    if (!ESPNowInit()) ok = false; 
     logFlush(500);                               // boot messages out before the (blocking) bench-offset step
 
     // bench offsets: power on with the button held
@@ -423,6 +428,8 @@ bool sessionBegin() {
 }
 
 void sessionStep() {
+    // fast remote log until the arm is calibrated and anchored, and during every calibration (QUICK / FULL / MAG)
+    logSetCalibrating(!IsMPUSynced() || state != ST_RUN);
     logService();                                 // remote log queue (rate limited inside); also while the IMUs fail
     const uint32_t nowUs = micros();
     if (!tickInit) { nextTickUs = nowUs; lastTickUs = nowUs - periodUs; tickInit = true; }
@@ -443,7 +450,7 @@ void sessionStep() {
     if (!readIMUs(raw[0], raw[1])) {
         faultCooldown = FAULT_FLAG_TICKS;
         if (++badReads == FAULT_TICKS && !faultReported) { faultReported = true; logMsg(LOGLVL_ERROR, "[IMU] read failures - transmission stopped (the slave must time out and hold)"); }
-        LEDBlink(true, nowMs, 2);  // blink fast on read failure
+        LEDBlink(true, nowMs, STEADY);  // LED steady on read failure
         return;                                   // nothing is sent from stale data; the filter state is kept
     }
     if (badReads >= FAULT_TICKS) { logMsg(LOGLVL_INFO, "[IMU] recovered"); faultReported = false; }
@@ -451,7 +458,7 @@ void sessionStep() {
     LEDBlink(false);  // LED off on successful read
 
     for (int i = 0; i < 2; i++) {
-        LEDBlink(true, nowMs, 1);  // blink normal while the IMUs are being read
+        LEDBlink(true, nowMs, SLOW);  // blink slow while the IMUs are being read
         cd[i] = applySensorCalibration(raw[i], *scal[i]);
         if (i == 0 && !USE_MAG_9250) cd[i].mag = xyzFloat(0, 0, 0);
         if (!seeded[i]) { g[i] = convertRawToQuaternion(cd[i]); seeded[i] = true; boostUntilMs[i] = nowMs + BOOST_AFTER_SEED_MS; }
@@ -466,9 +473,8 @@ void sessionStep() {
 
     if (state != ST_RUN){
         calibrationTick(nowMs); 
-        LEDBlink(true, nowMs, 1);
     } else {
         runTick(dt, raw[0].time); 
-        LEDBlink(false, nowMs, 0);
+        LEDBlink(false, nowMs, STEADY);
     }
 }
