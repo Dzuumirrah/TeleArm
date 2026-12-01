@@ -3,6 +3,10 @@
 #include <SPI.h>
 #include <math.h>
 
+static LedMode  ledMode  = LED_OFF;
+static bool     ledLevel = false;
+static uint32_t ledLastMs = 0;
+
 // Two independent SPI buses (pins are final, see configurations.cpp)
 static SPIClass spi6500(VSPI);
 static SPIClass spi9250(HSPI);
@@ -135,14 +139,21 @@ bool benchCalibrateIMUs() {
     return saved;
 }
 
-void LEDBlink(bool on, uint32_t lastBlinkMs, BlinkType type) {
+void LEDSet(LedMode m) {
+    if (m == ledMode) return;                 // keep blink phase if mode unchanged
+    ledMode = m; ledLastMs = millis();
+    ledLevel = (m != LED_OFF);                // every pattern starts ON (except OFF)
+    digitalWrite(LED_CAL, ledLevel ? HIGH : LOW);
+}
 
-    if (type == STEADY) {
-        digitalWrite(LED_CAL, on ? HIGH : LOW);
-        return;
-    }
-    int interval = LED_BLINK_INT * 1/(type + 1);  // type 0 = slow, 1 = normal, 2 = fast
-    if (millis() - lastBlinkMs > interval){
-        digitalWrite(LED_CAL, on ? HIGH : LOW);
+void LEDService() {
+    if (ledMode == LED_OFF || ledMode == LED_ON) return;
+    const uint32_t half = (ledMode == LED_SLOW) ? LED_BLINK_INT / 2
+                        : (ledMode == LED_NORMAL) ? LED_BLINK_INT / 4
+                        : LED_BLINK_INT / 13;   // FAST ≈ 150 ms
+    const uint32_t now = millis();
+    if (now - ledLastMs >= half) {
+        ledLastMs = now; ledLevel = !ledLevel;
+        digitalWrite(LED_CAL, ledLevel ? HIGH : LOW);
     }
 }

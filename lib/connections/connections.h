@@ -32,12 +32,9 @@ ImuHardwareInfo imuHardwareInfo();
 // Offsets are stored in flash and re-applied by MPUInit().
 bool benchCalibrateIMUs();
 
-enum BlinkType : uint8_t { SLOW = 0, NORMAL = 1, FAST = 2 , STEADY = 3};
-// Blink the built-in LED at a fixed interval. The LED is used to indicate various states (e.g., calibration, errors).
-// @param lastBlinkMs: the last time the LED was toggled (in milliseconds).
-// @param on: whether the LED should be on or off.
-// @param type: the type of blink (can be used to indicate different states). 0, slow, 1 = normal, 2 = fast
-void LEDBlink(bool on, uint32_t lastBlinkMs = 0, BlinkType type = NORMAL);
+enum LedMode : uint8_t { LED_OFF, LED_ON, LED_SLOW, LED_NORMAL, LED_FAST };
+void LEDSet(LedMode m);      // choose the pattern (cheap to call every tick)
+void LEDService();           // call every loop; does the toggling
 // =============================================================================
 //  Flash storage (NVS)                            (storage.cpp)
 // =============================================================================
