@@ -35,6 +35,13 @@ static void configureIMU(MPU6500_WE &m) {
     m.enableAccDLPF(true);
     m.setAccDLPF(MPU9250_DLPF_4);
 }
+void applyFlip(IMUData &d, const float f[3]) {
+    d.acc = xyzFloat(d.acc.x * f[0], d.acc.y * f[1], d.acc.z * f[2]);
+    d.gyr = xyzFloat(d.gyr.x * f[0], d.gyr.y * f[1], d.gyr.z * f[2]);
+    // raw mag is in AK8963 axes: MPU x = AK y, MPU y = AK x, MPU z = -AK z
+    d.mag = xyzFloat(d.mag.x * f[1], d.mag.y * f[0], d.mag.z * f[2]);
+}
+
 
 IMUData obtainIMUData(MPU6500_WE &mpu) {
     IMUData d;

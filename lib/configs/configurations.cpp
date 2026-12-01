@@ -47,6 +47,8 @@ const float    CAL_STILL_GYRO_DPS = 5.0f;
 const float    CAL_SETTLE_TILT_DEG = 1.5f;
 const float    QUICK_POSE_TOL_DEG = 10.0f;
 
+const float FLIP_UPPER[3] = { 1, 1, 1 };   // MPU9250 (upper arm)
+const float FLIP_FORE[3]  = { 1, -1, 1 };   // MPU6500 (forearm)
 // Human arm (in metres; Fariz hands; paper Table 5: upper arm 0.28, forearm 0.25 + hand 0.10 + index 0.085)
 const float HUMAN_UPPER_ARM_LEN = 0.30f;
 const float HUMAN_ELBOW_TO_TIP_LEN = 0.41f;

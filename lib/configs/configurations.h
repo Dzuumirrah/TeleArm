@@ -51,6 +51,11 @@ extern const uint32_t MAG_CAL_MS;        // magnetometer figure-eight duration
 extern const float    CAL_STILL_GYRO_DPS;// max gyro std-dev while holding a pose
 extern const float    QUICK_POSE_TOL_DEG; // QUICK is refused if a limb is further than this from hanging vertically
 extern const float    CAL_SETTLE_TILT_DEG;// max mean angle between filter gravity and accelerometer while holding a pose
+// Mounting flip per IMU, applied to acc + gyro + mag (two axes only = still a rotation)
+// Face-up but turned 180° about z:  {-1,-1, 1}
+// Upside down (rotated about x):    { 1,-1,-1}
+extern const float FLIP_UPPER[3];   // MPU9250 (upper arm)
+extern const float FLIP_FORE[3] ;   // MPU6500 (forearm)
 
 // Human arm (metres) -- PLACEHOLDERS, modify later ==========
 extern const float HUMAN_UPPER_ARM_LEN;     // shoulder -> elbow

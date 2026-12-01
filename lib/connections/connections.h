@@ -32,6 +32,10 @@ ImuHardwareInfo imuHardwareInfo();
 // Offsets are stored in flash and re-applied by MPUInit().
 bool benchCalibrateIMUs();
 
+// Apply the flip to a raw IMU reading (acc + gyro + mag)
+void applyFlip(IMUData &d, const float f[3]);// Mounting flip per IMU, applied to acc + gyro + mag (two axes only = still a rotation)
+
+
 enum LedMode : uint8_t { LED_OFF, LED_ON, LED_SLOW, LED_NORMAL, LED_FAST };
 void LEDSet(LedMode m);      // choose the pattern (cheap to call every tick)
 void LEDService();           // call every loop; does the toggling
