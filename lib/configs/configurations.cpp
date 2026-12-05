@@ -61,7 +61,7 @@ const float ROBOT_CENTER_X = 0.43f;
 const float ROBOT_CENTER_Y = 0.00f;
 const float ROBOT_CENTER_Z = 0.21f;
 const float MAP_SCALE = 1.0f;
-const float JOINT_MIN_DEG[3] = { -100.0f, -5.0f, -5.0f };
+const float JOINT_MIN_DEG[3] = { -180.0f, -5.0f, -5.0f };
 const float JOINT_MAX_DEG[3] = {  100.0f, 120.0f, 110.0f };
 const float MAX_JOINT_RATE_DPS = 180.0f;
 
@@ -108,7 +108,7 @@ const int    HOME_ORDER[3]          = { 2, 1, 0 };                // elbow, shou
 const int8_t HOME_DIR[3]            = { -1, -1, -1 };
 const float  HOME_SWITCH_DEG[3]     = { 0.0f+ARM_TO_ROBOT_DEG_CAL[0], 0.0f+ARM_TO_ROBOT_DEG_CAL[1], 10.0f+ARM_TO_ROBOT_DEG_CAL[2] };  // = robot work centre of cartesian.cpp
 const float  HOME_MAX_TRAVEL_DEG[3] = {  290.0f, 120.0f, 120.0f };
-const float  READY_DEG[3]           = {   90.0f+ARM_TO_ROBOT_DEG_CAL[0],  40.0f+ARM_TO_ROBOT_DEG_CAL[1],  40.0f+ARM_TO_ROBOT_DEG_CAL[2] }; // = robot work centre of cartesian.cpp
+const float  READY_DEG[3]           = {   90.0f+ARM_TO_ROBOT_DEG_CAL[0],  50.0f+ARM_TO_ROBOT_DEG_CAL[1],  70.0f+ARM_TO_ROBOT_DEG_CAL[2] }; // = robot work centre of cartesian.cpp
 const float  HOME_SEEK_DPS   = 40.0f;
 const float  HOME_LATCH_DPS  = 10.0f;
 const float  PARK_DPS        = 60.0f;
