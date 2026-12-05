@@ -107,6 +107,8 @@ static bool plausible(const IMUData &d) {
 bool readIMUs(IMUData &i9250, IMUData &i6500) {
     i9250 = upperIs9250 ? obtainIMUData(imu9250) : obtainIMUData(*upper);
     i6500 = obtainIMUData(imu6500);
+    applyFlip(i9250, FLIP_UPPER);
+    applyFlip(i6500, FLIP_FORE);
     const bool ok = plausible(i9250) && plausible(i6500);
     static uint32_t bad = 0;
     if (!ok && (bad++ % 200) == 0)       // visible diagnosis instead of a silent stall

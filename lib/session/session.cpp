@@ -292,6 +292,33 @@ void statusTick() {
     ESPNowSendStatus(p);
 }
 
+static void handleLine(char *line) {
+  if (line[0] == 'r') {
+    Serial.println("restarting");
+    Serial.flush();
+    esp_restart();
+  } else {
+    Serial.printf("unknown command: %s\n", line);
+  }
+}
+
+static void SerialReadLine() {
+  static char buf[32];
+  static uint8_t len = 0;
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n' || c == '\r') {
+      if (len) {
+        buf[len] = 0;
+        handleLine(buf);
+        len = 0;
+      }
+    } else if (len < sizeof(buf) - 1) {
+      buf[len++] = c;
+    }
+  }
+}
+
 // ---- run: orientation -> joint commands -----------------------------------------------
 void runTick(float dt, uint32_t t_us) {
     const bool synced = IsMPUSynced();
@@ -451,6 +478,7 @@ void sessionStep() {
 
     pollButton(nowMs);
     statusTick();
+    SerialReadLine();
 
     if (!readIMUs(raw[0], raw[1])) {
         LEDSet(LED_ON);

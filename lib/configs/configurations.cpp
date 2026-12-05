@@ -2,15 +2,27 @@
 
 // ===================== Master side =========================
 // Pins (final) ---------------------------------------------
-const int csPin_6500 = 19;
-const int mosiPin_6500 = 21;
-const int misoPin_6500 = 23;
-const int sckPin_6500 = 22;
+const int csPin_6500 = 27;
+const int mosiPin_6500 = 33;
+const int misoPin_6500 = 14;
+const int sckPin_6500 = 13;
 
-const int csPin_9250 = 27;
-const int mosiPin_9250 = 33;    // previously 12
-const int misoPin_9250 = 14;
-const int sckPin_9250 = 13;
+
+// const int csPin_6500 = 19;
+// const int mosiPin_6500 = 21;
+// const int misoPin_6500 = 23;
+// const int sckPin_6500 = 22;
+
+// const int csPin_9250 = 27;
+// const int mosiPin_9250 = 33;    // previously 12
+// const int misoPin_9250 = 14;
+// const int sckPin_9250 = 13;
+
+
+const int csPin_9250 = 19;
+const int mosiPin_9250 = 21;    // previously 12
+const int misoPin_9250 = 23;
+const int sckPin_9250 = 22;
 
 const int btn_cal = 26;     //changed to pull down   
 const int vibration_motor = 25;
@@ -47,23 +59,23 @@ const float    CAL_STILL_GYRO_DPS = 5.0f;
 const float    CAL_SETTLE_TILT_DEG = 1.5f;
 const float    QUICK_POSE_TOL_DEG = 10.0f;
 
-const float FLIP_UPPER[3] = { 1, 1, 1 };   // MPU9250 (upper arm)
-const float FLIP_FORE[3]  = { 1, -1, 1 };   // MPU6500 (forearm)
+const float FLIP_UPPER[3] = { -1, 1, -1 };   // MPU9250 (upper arm)
+const float FLIP_FORE[3]  = { 1, 1, 1 };   // MPU6500 (forearm)
 // Human arm (in metres; Fariz hands; paper Table 5: upper arm 0.28, forearm 0.25 + hand 0.10 + index 0.085)
 const float HUMAN_UPPER_ARM_LEN = 0.30f;
 const float HUMAN_ELBOW_TO_TIP_LEN = 0.41f;
 
 // Robot (in metres; placeholders)
-const float ROBOT_BASE_HEIGHT = 0.16f;
+const float ROBOT_BASE_HEIGHT = 0.163f;
 const float ROBOT_LINK1_LEN = 0.28f;
-const float ROBOT_LINK2_LEN = 0.30f; // around 27cm without pen
-const float ROBOT_CENTER_X = 0.43f;
+const float ROBOT_LINK2_LEN = 0.28f; // around 27cm without pen
+const float ROBOT_CENTER_X = 0.45f;     // Change everytime READY_DEG is changed
 const float ROBOT_CENTER_Y = 0.00f;
-const float ROBOT_CENTER_Z = 0.21f;
+const float ROBOT_CENTER_Z = 0.145f;
 const float MAP_SCALE = 1.0f;
 const float JOINT_MIN_DEG[3] = { -180.0f, -5.0f, -5.0f };
-const float JOINT_MAX_DEG[3] = {  100.0f, 120.0f, 110.0f };
-const float MAX_JOINT_RATE_DPS = 180.0f;
+const float JOINT_MAX_DEG[3] = {  100.0f, 80.0f, 150.0f };
+const float MAX_JOINT_RATE_DPS = 240.0f;
 
 // ESP-NOW --------------------------------------------------
 // 20:50:0D:30:08:24
@@ -115,8 +127,8 @@ const float  PARK_DPS        = 60.0f;
 const float  HOME_ACCEL_DPS2 = 100.0f;
 
 // Following the master ---------------------------------------
-const float    RUN_MAX_DPS      = 60.0f;
-const float    RUN_ACCEL_DPS2   = 200.0f;
+const float    RUN_MAX_DPS      = 120.0f;
+const float    RUN_ACCEL_DPS2   = 240.0f;
 const uint32_t LINK_TIMEOUT_MS  = 300;
 const uint32_t ESTOP_RELEASE_MS = 1000;
 
@@ -129,7 +141,7 @@ const float    ENC_RATIO_TOL     = 0.25f;
 
 // PC serial output ------------------------------------------
 const bool     PC_OUTPUT_BINARY    = false;
-const uint32_t PC_TEXT_PERIOD_MS   = 10000;
+const uint32_t PC_TEXT_PERIOD_MS   = 1000;
 const uint32_t PC_REPORT_PERIOD_MS = 20;
 
 // Recorded-motion debug playback ------------------------------
